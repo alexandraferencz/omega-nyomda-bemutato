@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Omega Nyomda bemutató</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<style>
+/* VOICE work: a faithful, clickable preview of the real portal
+   IDEA the actual Omega Nyomda app, with a demo bar to switch roles
+   PICTURE the live order workflow itself
+   COLOUR Omega brand: white, navy #03045e, near-black #141617, red accent
+   TYPE Montserrat (Omega website)
+   LAYOUT same as the real app; demo bar on top */
+:root{color-scheme:light}
+:root {
+  --navy: #03045e;
+  --navy-2: #1b1d7a;
+  --ink: #141617;
+  --ink-2: #434549;
+  --muted: #606060;
+  --line: #e3e5ea;
+  --bg: #f2f3f5;
+  --card: #ffffff;
+  --red: #cd201f;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(20, 22, 23, 0.04), 0 4px 16px rgba(20, 22, 23, 0.05);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--navy); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: 26px; font-weight: 800; }
+h2 { font-size: 18px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 700; }
+p { margin: 0 0 12px; }
+
+.topbar { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+.topbar-inner { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--navy); }
+.brand-mark { font-weight: 800; letter-spacing: 0.14em; font-size: 22px; }
+.brand-sub { font-weight: 600; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+.nav { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+.nav a { text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 8px; }
+.nav a:hover { background: var(--bg); color: var(--navy); }
+.userbox { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.userbox strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 700px) {
+  .nav { order: 3; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; }
+  .nav a { white-space: nowrap; }
+  .userbox { margin-left: auto; }
+}
+
+.hero { background: linear-gradient(135deg, var(--navy) 0%, #2a2c9e 100%); color: #fff; }
+.hero-inner { max-width: 1120px; margin: 0 auto; padding: 28px 16px; }
+.hero h1 { color: #fff; margin: 0; text-transform: uppercase; letter-spacing: 0.02em; }
+.hero p { margin: 6px 0 0; opacity: 0.85; }
+
+main.container, .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-bottom: 18px; }
+.card h2 { margin-bottom: 14px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+
+.grid { display: grid; gap: 18px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.detail-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) {
+  .grid-2, .grid-3, .detail-layout { grid-template-columns: 1fr; }
+}
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 8px; padding: 11px 18px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; background: var(--navy); color: #fff; transition: background 0.15s; }
+.btn:hover { background: var(--navy-2); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn-secondary { background: #fff; color: var(--navy); border-color: #c9cbe0; }
+.btn-secondary:hover { background: #f5f5fb; }
+.btn-danger { background: var(--red); }
+.btn-danger:hover { background: #a91a19; }
+.btn-ghost { background: transparent; color: var(--ink-2); border-color: var(--line); }
+.btn-ghost:hover { background: var(--bg); }
+.btn-sm { padding: 7px 12px; font-size: 13px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.field { margin-bottom: 18px; }
+.field > label, .label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+input[type='text'], input[type='email'], input[type='number'], input[type='date'], input[type='url'], select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid #cfd2d9; border-radius: 8px; padding: 10px 12px;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid rgba(3, 4, 94, 0.25); border-color: var(--navy); }
+textarea { min-height: 90px; resize: vertical; }
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.choice { position: relative; display: block; border: 1px solid #d6d8df; border-radius: 10px; padding: 12px 14px 12px 40px; background: #fff; cursor: pointer; font-weight: 400; margin: 0; }
+.choice:hover { border-color: #9fa2c8; }
+.choice input { position: absolute; left: 14px; top: 15px; accent-color: var(--navy); width: 16px; height: 16px; margin: 0; }
+.choice-title { display: block; font-weight: 700; font-size: 14px; }
+.choice-hint { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.choice:has(input:checked) { border-color: var(--navy); background: #f4f4fb; box-shadow: 0 0 0 1px var(--navy) inset; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.chip { border: 1px solid #d6d8df; background: #fff; border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.chip:hover { border-color: var(--navy); color: var(--navy); }
+.step { display: flex; gap: 14px; align-items: flex-start; }
+.step-num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 13px; }
+.step-body { flex: 1; min-width: 0; }
+
+.table-wrap { overflow-x: auto; }
+table.list { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.list th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.list td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.list tr:last-child td { border-bottom: 0; }
+table.list tr.clickable:hover td { background: #fafafc; }
+table.list td.num, table.list th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.list tfoot td { font-weight: 800; border-top: 2px solid var(--ink); }
+.row-link { color: var(--ink); text-decoration: none; font-weight: 700; }
+.row-link:hover { color: var(--navy); text-decoration: underline; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+dl.kv { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; margin: 0; }
+dl.kv dt { color: var(--muted); font-size: 13.5px; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); }
+dl.kv dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; }
+
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.badge.amber { background: #fff4d6; color: #7a5200; }
+.badge.blue { background: #e3e8ff; color: #1d2a8a; }
+.badge.red { background: #fde3e3; color: #9b1c1c; }
+.badge.violet { background: #efe4ff; color: #5420a3; }
+.badge.teal { background: #dcf5f1; color: #0d5e54; }
+.badge.green { background: #dff5e3; color: #17652a; }
+.badge.gray { background: #eceef1; color: #4a4e57; }
+.waiting { font-size: 12px; font-weight: 700; color: var(--red); }
+
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.tabs a { text-decoration: none; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); background: #fff; border: 1px solid var(--line); }
+.tabs a.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+.notice { border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; font-weight: 600; font-size: 14px; }
+.notice.ok { background: #dff5e3; color: #17652a; }
+.notice.err { background: #fde3e3; color: #9b1c1c; }
+.notice.info { background: #e3e8ff; color: #1d2a8a; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.stat { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+.stat .k { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+.stat .v { font-size: 22px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { position: relative; padding: 0 0 16px 22px; border-left: 2px solid var(--line); margin-left: 6px; }
+.timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.timeline li::before { content: ''; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--navy); }
+.timeline li.internal::before { background: var(--red); }
+.timeline .when { font-size: 12px; color: var(--muted); }
+.timeline .msg { font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+
+.price-box { background: #f6f6fb; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.price-box .gross { font-size: 24px; font-weight: 800; color: var(--navy); }
+
+details.action { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; background: #fff; }
+details.action summary { cursor: pointer; padding: 12px 16px; font-weight: 700; list-style: none; }
+details.action summary::-webkit-details-marker { display: none; }
+details.action[open] summary { border-bottom: 1px solid var(--line); }
+details.action .inner { padding: 16px; }
+
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: linear-gradient(135deg, var(--navy) 0%, #2a2c9e 100%); }
+.login-card { width: 100%; max-width: 440px; background: #fff; border-radius: 16px; padding: 30px 28px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); }
+.login-card .brand { margin-bottom: 18px; }
+
+.empty { text-align: center; padding: 40px 16px; color: var(--muted); }
+.progress { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.progress > div { height: 100%; background: var(--navy); transition: width 0.2s; }
+
+body{overflow-x:clip}
+.container,.topbar-inner,.hero-inner,.demo-inner{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.demo{background:#141617;color:#fff;font-size:13px}
+.demo-inner{max-width:1120px;margin:0 auto;padding-block:8px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.demo b{color:#ffe14d;font-weight:700}
+.demo .seg{display:flex;gap:4px;flex-wrap:wrap}
+.demo button{font:inherit;font-size:13px;font-weight:600;border:1px solid #4a4e57;background:transparent;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.demo button.on{background:#fff;color:#03045e;border-color:#fff}
+.demo .sp{flex:1}
+.demo a{color:#c9cbff}
+.topbar{top:0}
+.mail{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:#fff}
+.mail summary{cursor:pointer;padding:12px 16px;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;list-style:none}
+.mail summary::-webkit-details-marker{display:none}
+.mail .body{padding:0 16px 16px;white-space:pre-wrap;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.count{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:800;text-align:center;margin-left:4px}
+.nav a.cur{background:var(--bg);color:var(--navy)}
+@media(max-width:700px){.nav{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto}.nav a{white-space:nowrap}.userbox{margin-left:auto}}
+@media(max-width:600px){table.list{font-size:13px}table.list th,table.list td{padding:8px 6px}.hide-sm{display:none}h1{font-size:22px}}
+</style>
+
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(135deg,#03045e 0%,#2a2c9e 100%)">
+  <form id="gateform" class="login-card" style="max-width:420px">
+    <span class="brand"><span class="brand-mark">OMEGA</span><span class="brand-sub">Nyomda</span></span>
+    <h1 style="font-size:22px;margin-top:16px">Bemutató</h1>
+    <p class="muted">Ez az Omega nyomdai rendelőfelületének bemutató változata, mintaadatokkal. A megtekintéshez add meg a kapott belépőkódot.</p>
+    <div class="field"><label for="gatecode">Belépőkód</label><input id="gatecode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required></div>
+    <div id="gateerr" class="notice err" hidden>Hibás kód.</div>
+    <button class="btn" type="submit">Megnyitás</button>
+  </form>
+</div>
+<script>
+{
+const H='106ede593ece01a4cd66f38f200fe26f507b5a329990e0bfefb2ab0e4d1f972d',gate=document.getElementById('gate');
+const ok=()=>{gate.remove();try{sessionStorage.setItem('omega-demo-ok','1')}catch{}};
+try{if(sessionStorage.getItem('omega-demo-ok')==='1')ok()}catch{}
+document.getElementById('gateform')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=document.getElementById('gatecode').value.trim().toLowerCase();
+  const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+  const hex=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex===H)ok();else document.getElementById('gateerr').hidden=false;
+});
+}
+</script>
+<div class="demo"><div class="demo-inner">
+  <span><b>BEMUTATÓ</b> · mintaadatok, valódi e-mail nem megy ki</span>
+  <span class="sp"></span>
+  <span>Nézet:</span>
+  <div class="seg" id="roles"></div>
+  <button id="reset" type="button">Alaphelyzet</button>
+</div></div>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="#rendelesek"><span class="brand-mark">OMEGA</span><span class="brand-sub">Nyomda</span></a>
+  <nav class="nav" id="nav"></nav>
+  <div class="userbox" id="userbox"></div>
+</div></header>
+<div id="app"></div>
+
+<script>
+{
+const ROLE_LABEL={orderer:'Megrendelő',printer:'Nyomda',finance:'Pénzügy'};
+const PRODUCT_TYPES=[['flyer','Szórólap','Egy lap, amit kézbe adunk vagy kiteszünk (pl. eseményre hívogató).'],['poster','Plakát','Falra, hirdetőtáblára kerülő nagyobb kép.'],['business_card','Névjegykártya','Kis, vastag kártya névvel és elérhetőséggel.'],['invitation','Meghívó / képeslap','Vastagabb papírra nyomott kártya, akár hajtva.'],['booklet','Füzet / brosúra','Több oldalas, összetűzött kiadvány (pl. énekfüzet, programfüzet).'],['sticker','Matrica','Öntapadós címke vagy matrica.'],['banner','Molinó / roll-up','Nagy méretű, vászonszerű anyag vagy feltekerhető állvány.'],['other','Egyéb','Ha egyik sem illik, írd le lent szövegesen.']];
+const SIZES=[['A6','A6 (10,5 × 14,8 cm)','Képeslap méret, egy tenyérnyi.'],['A5','A5 (14,8 × 21 cm)','Fél A4, a leggyakoribb szórólapméret.'],['A4','A4 (21 × 29,7 cm)','Normál nyomtatópapír mérete.'],['A3','A3 (29,7 × 42 cm)','Két A4 egymás mellett, kisebb plakát.'],['A2','A2 (42 × 59,4 cm)','Közepes plakát.'],['A1','A1 (59,4 × 84,1 cm)','Nagy plakát.'],['DL','DL (9,9 × 21 cm)','Hosszúkás, borítékba illő szórólap.'],['business_card','Névjegykártya (9 × 5 cm)','Szabványos névjegy méret.'],['rollup','Roll-up (85 × 200 cm)','Szabványos feltekerhető állvány.'],['custom','Egyedi méret','Add meg centiméterben, pl. 20 × 20 cm.'],['unsure','Nem tudom, a nyomda javasoljon','']];
+const PAPERS=[['standard','Normál papír','Olyan, mint a fénymásolópapír. Olcsó, belső használatra jó.'],['glossy','Fényes, vastagabb papír','Szórólapokhoz, plakátokhoz ideális, élénk színek.'],['matte','Matt, vastagabb papír','Elegáns, nem csillog, jól lehet rá írni.'],['card','Karton (kemény lap)','Névjegyhez, meghívóhoz, borítóhoz.'],['recycled','Újrahasznosított papír','Környezetbarát, kicsit szürkésebb.'],['sticker','Öntapadós','Matricákhoz.'],['banner','Molinó / ponyva','Kültéri, időjárásálló anyag.'],['unsure','Nem tudom, a nyomda javasoljon','']];
+const COLORS=[['color_single','Színes, egyoldalas','Csak az elején van nyomat.'],['color_double','Színes, kétoldalas','Mindkét oldalán színes nyomat.'],['color_bw','Elöl színes, hátul fekete-fehér',''],['bw_single','Fekete-fehér, egyoldalas',''],['bw_double','Fekete-fehér, kétoldalas','']];
+const FINISHING=[['fold','Hajtás','Pl. A4-ből A5 méretűre összehajtva.'],['staple','Tűzés (összefűzés)','Füzeteknél a gerinc kapcsozása.'],['laminate','Fóliázás','Védőréteg a felületen, tartósabb, szebb.'],['round_corners','Lekerekített sarok',''],['cut_to_shape','Formára vágás','Matricáknál, ha nem téglalap alakú.'],['eyelets','Ringlizés (fém lyukak)','Molinónál, hogy fel lehessen kötözni.']];
+const DELIVERY=[['pickup','Személyesen elvisszük a nyomdából',''],['delivery','Kérjük a kiszállítást','Add meg lent a címet.']];
+const PAY=[['transfer','Átutalás'],['cash','Készpénz']];
+const PRESETS={flyer:{size:'A5',paper:'glossy',colors:'color_double'},poster:{size:'A3',paper:'glossy',colors:'color_single'},business_card:{size:'business_card',paper:'card',colors:'color_double'},invitation:{size:'A6',paper:'card',colors:'color_double'},booklet:{size:'A5',paper:'matte',colors:'color_double'},sticker:{paper:'sticker',colors:'color_single'},banner:{size:'rollup',paper:'banner',colors:'color_single'}};
+const STATUS={quote_requested:['Árajánlatra vár','amber','printer'],quoted:['Pénzügyi jóváhagyásra vár','blue','finance'],changes_requested:['Módosítás kérve','red','orderer'],approved:['Jóváhagyva, nyomdai anyagra vár','violet','orderer'],artwork_uploaded:['Gyártás alatt','teal','printer'],completed:['Elkészült','green',''],rejected:['Elutasítva','gray',''],cancelled:['Visszavonva','gray','']};
+const MONTHS=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+const PRINTER='nyomda@redeemed.hu',FINANCE='penzugy@omegahalozat.hu';
+const ME={name:'Kovács Anna',email:'kovacs.anna@omegahalozat.hu'};
+const KEY='omega-nyomda-demo-v2';
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lab=(list,v)=>(list.find(o=>o[0]===v)||[,v||'–'])[1];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const daysAgo=n=>new Date(Date.now()-n*864e5).toISOString();
+const inDays=n=>ymd(new Date(Date.now()+n*864e5));
+const nf=new Intl.NumberFormat('hu-HU',{maximumFractionDigits:0,useGrouping:'always'});
+const huf=v=>v==null||v===''?'–':nf.format(Number(v))+' Ft';
+const vat=(net,rate)=>{const n=Number(net||0),v=Math.round(n*Number(rate||0)/100);return{net:n,vat:v,gross:n+v}};
+const fDate=d=>{if(!d)return'–';const x=/^\d{4}-\d{2}-\d{2}$/.test(d)?new Date(d+'T12:00:00'):new Date(d);return`${x.getFullYear()}. ${MONTHS[x.getMonth()]} ${x.getDate()}.`};
+const fDT=d=>{if(!d)return'–';const x=new Date(d);return`${x.getFullYear()}. ${MONTHS[x.getMonth()].slice(0,3)}. ${x.getDate()}. ${pad(x.getHours())}:${pad(x.getMinutes())}`};
+const num=o=>`NY-${new Date(o.created_at).getFullYear()}-${String(o.id).padStart(4,'0')}`;
+const monthKey=d=>{const x=new Date(d);return`${x.getFullYear()}-${pad(x.getMonth()+1)}`};
+const monthLabel=k=>{const[y,m]=k.split('-');return`${y}. ${MONTHS[m-1]}`};
+
+function seed(){
+  const base={finishing:[],custom_size:null,pages:null,delivery:'pickup',delivery_address:null,description:null,price_net:null,vat_rate:null,printer_note:null,production_days:null,budget:null,internal_note:null,note_to_printer:null,invoice_requested:null,payment_method:null,approved_at:null,artwork_link:null,artwork_file:null,artwork_note:null,artwork_at:null,completed_at:null,invoiced_at:null,paid_at:null};
+  const o=(id,x)=>({...base,id,...x});
+  const nagy={orderer_name:'Nagy Péter',orderer_email:'nagy.peter@gmail.com'};
+  const anna={orderer_name:ME.name,orderer_email:ME.email};
+  const orders=[
+    o(1,{...anna,title:'Karácsonyi meghívó',product_type:'invitation',size:'A6',quantity:300,paper:'card',colors:'color_double',finishing:['fold'],deadline:inDays(-10),status:'completed',price_net:62000,vat_rate:27,production_days:4,budget:'Karácsony 2026',payment_method:'transfer',invoice_requested:true,approved_at:daysAgo(26),artwork_file:'meghivo_vegleges.pdf',artwork_at:daysAgo(24),completed_at:daysAgo(18),invoiced_at:daysAgo(15),created_at:daysAgo(30)}),
+    o(2,{...nagy,title:'Ifjúsági tábor plakát',product_type:'poster',size:'A2',quantity:40,paper:'glossy',colors:'color_single',deadline:inDays(9),status:'artwork_uploaded',price_net:48000,vat_rate:27,production_days:3,budget:'Ifjúsági munka',payment_method:'transfer',invoice_requested:true,approved_at:daysAgo(5),artwork_link:'https://drive.google.com/file/d/minta/view',artwork_at:daysAgo(2),note_to_printer:'Számlát az Omega Hálózat Egyház nevére kérjük.',created_at:daysAgo(8)}),
+    o(3,{...nagy,title:'Énekfüzet 2027',product_type:'booklet',size:'A5',quantity:500,pages:32,paper:'matte',colors:'bw_double',finishing:['staple'],deadline:inDays(30),status:'quoted',price_net:285000,vat_rate:5,production_days:8,printer_note:'Belív 80 g ofszet, borító 250 g matt karton javasolt.',description:'Borító színes, belív fekete-fehér.',created_at:daysAgo(4)}),
+    o(4,{...anna,title:'Húsvéti istentisztelet szórólap',product_type:'flyer',size:'A5',quantity:1000,paper:'glossy',colors:'color_double',deadline:inDays(21),status:'quote_requested',description:'Logó a jobb felső sarokban.',created_at:daysAgo(1)}),
+    o(5,{...anna,title:'Roll-up a bejárathoz',product_type:'banner',size:'rollup',quantity:2,paper:'banner',colors:'color_single',deadline:inDays(14),delivery:'delivery',delivery_address:'1111 Budapest, Minta utca 12.',status:'approved',price_net:58000,vat_rate:27,production_days:5,budget:'Kommunikáció',payment_method:'transfer',invoice_requested:true,approved_at:daysAgo(1),created_at:daysAgo(6)}),
+    o(6,{...anna,title:'Névjegykártyák a vezetőknek',product_type:'business_card',size:'business_card',quantity:1000,paper:'card',colors:'color_double',finishing:['laminate','round_corners'],deadline:inDays(25),status:'changes_requested',price_net:96000,vat_rate:27,created_at:daysAgo(3)}),
+    o(7,{...nagy,title:'Matricák a tábori pólókhoz',product_type:'sticker',size:'custom',custom_size:'8 × 8 cm',quantity:200,paper:'sticker',colors:'color_single',finishing:['cut_to_shape'],deadline:inDays(-3),status:'rejected',price_net:74000,vat_rate:27,created_at:daysAgo(20)}),
+  ];
+  const E=(order,who,role,msg,ago,vis='all')=>({order,who,role,msg,at:daysAgo(ago),vis});
+  const events=[
+    E(1,ME.name,'orderer','Ajánlatkérés elküldve a nyomdának.',30),E(1,'Redeemed nyomda','printer','Árajánlat: nettó 62 000 Ft + 27% ÁFA = bruttó 78 740 Ft.',28),E(1,'Pénzügy','finance','A pénzügy jóváhagyta az árajánlatot.',26),E(1,'Pénzügy','finance','Budget: Karácsony 2026',26,'finance'),E(1,ME.name,'orderer','Nyomdai anyag feltöltve.',24),E(1,'Redeemed nyomda','printer','Elkészült. Hétfőtől átvehető.',18),E(1,'Redeemed nyomda','printer','A nyomda kiállította a számlát.',15),
+    E(2,'Nagy Péter','orderer','Ajánlatkérés elküldve a nyomdának.',8),E(2,'Redeemed nyomda','printer','Árajánlat: nettó 48 000 Ft + 27% ÁFA = bruttó 60 960 Ft.',7),E(2,'Pénzügy','finance','A pénzügy jóváhagyta az árajánlatot.',5),E(2,'Pénzügy','finance','Budget: Ifjúsági munka',5,'finance'),E(2,'Nagy Péter','orderer','Nyomdai anyag feltöltve.',2),
+    E(3,'Nagy Péter','orderer','Ajánlatkérés elküldve a nyomdának.',4),E(3,'Redeemed nyomda','printer','Árajánlat: nettó 285 000 Ft + 5% ÁFA = bruttó 299 250 Ft. Megjegyzés: Belív 80 g ofszet, borító 250 g matt karton javasolt.',2),
+    E(4,ME.name,'orderer','Ajánlatkérés elküldve a nyomdának.',1),
+    E(5,ME.name,'orderer','Ajánlatkérés elküldve a nyomdának.',6),E(5,'Redeemed nyomda','printer','Árajánlat: nettó 58 000 Ft + 27% ÁFA = bruttó 73 660 Ft.',3),E(5,'Pénzügy','finance','A pénzügy jóváhagyta az árajánlatot.',1),E(5,'Pénzügy','finance','Budget: Kommunikáció',1,'finance'),
+    E(6,ME.name,'orderer','Ajánlatkérés elküldve a nyomdának.',3),E(6,'Redeemed nyomda','printer','Árajánlat: nettó 96 000 Ft + 27% ÁFA = bruttó 121 920 Ft.',2),E(6,'Pénzügy','finance','Módosítás kérve: Ez most sok. Kérlek, nézd meg 500 darabbal és fóliázás nélkül.',1),
+    E(7,'Nagy Péter','orderer','Ajánlatkérés elküldve a nyomdának.',20),E(7,'Redeemed nyomda','printer','Árajánlat: nettó 74 000 Ft + 27% ÁFA = bruttó 93 980 Ft.',19),E(7,'Pénzügy','finance','Elutasítva: Erre idén nincs keret, a pólókat matrica nélkül rendeljük.',18),
+  ];
+  const users=[{name:ME.name,email:ME.email,status:'active',since:daysAgo(60)},{name:'Nagy Péter',email:'nagy.peter@gmail.com',status:'active',since:daysAgo(40)},{name:'Szabó Márton',email:'szabo.marton@gmail.com',status:'pending',since:daysAgo(0.2)},{name:'Tóth Eszter',email:'toth.eszter@omegabudapest.hu',status:'active',since:daysAgo(12)}];
+  return{role:'orderer',orders,events,users,budgets:['Karácsony 2026','Ifjúsági munka','Kommunikáció','Istentiszteletek'],archived:[],mails:[],unread:{orderer:0,printer:0,finance:0},nextId:8};
+}
+
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!S||!S.orders)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let flash=null;
+
+const roleOfEmail=e=>e===PRINTER?'printer':e===FINANCE?'finance':(e===ME.email?'orderer':'other');
+function mail(to,subject,lines,o){
+  const list=Array.isArray(to)?to:[to];
+  S.mails.unshift({to:list,subject:o?`[${num(o)}] ${subject}`:subject,body:lines.filter(Boolean).join('\n\n'),at:new Date().toISOString()});
+  list.forEach(e=>{const r=roleOfEmail(e);if(S.unread[r]!=null)S.unread[r]++});
+}
+function ev(o,role,msg,vis='all'){S.events.push({order:o.id,who:role==='orderer'?o.orderer_name:role==='printer'?'Redeemed nyomda':'Pénzügy',role,msg,at:new Date().toISOString(),vis})}
+const priceLines=o=>{const p=vat(o.price_net,o.vat_rate);return`Nettó: ${huf(p.net)}\nÁFA (${o.vat_rate}%): ${huf(p.vat)}\nBruttó: ${huf(p.gross)}`};
+const getO=id=>S.orders.find(o=>o.id===Number(id));
+const visible=()=>S.role==='orderer'?S.orders.filter(o=>o.orderer_email===ME.email):S.orders;
+
+// ---------- nézetek ----------
+const badge=(st,viewer)=>{const s=STATUS[st];return`<span style="display:inline-flex;flex-direction:column;gap:2px"><span class="badge ${s[1]}">${s[0]}</span>${viewer&&s[2]===viewer?'<span class="waiting">Rád vár</span>':''}</span>`};
+const hero=(t,sub,right='')=>`<section class="hero"><div class="hero-inner" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><h1>${esc(t)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div>${right}</div></section>`;
+const notice=()=>{if(!flash)return'';const f=flash;flash=null;return`<div class="notice ${f[0]}" role="status">${esc(f[1])}</div>`};
+const choices=(name,list,val,type='radio',req=true)=>`<div class="choices">${list.map(o=>`<label class="choice"><input type="${type}" name="${name}" value="${o[0]}" ${type==='radio'&&req?'required':''} ${(type==='radio'?val===o[0]:(val||[]).includes(o[0]))?'checked':''}><span class="choice-title">${esc(o[1])}</span>${o[2]?`<span class="choice-hint">${esc(o[2])}</span>`:''}</label>`).join('')}</div>`;
+const step=(n,t,hint,body)=>`<section class="card"><div class="step"><div class="step-num">${n}</div><div class="step-body"><h2 style="margin-bottom:${hint?4:14}px">${esc(t)}</h2>${hint?`<p class="muted small" style="margin-bottom:14px">${esc(hint)}</p>`:''}${body}</div></div></section>`;
+
+function vList(tab){
+  const TABS=[['mine','Rám vár'],['open','Folyamatban'],['closed','Lezárt'],['all','Összes']];
+  const waiting={orderer:['changes_requested','approved'],printer:['quote_requested','artwork_uploaded'],finance:['quoted']};
+  const closed=['completed','rejected','cancelled'];
+  let rows=visible().slice().sort((a,b)=>b.created_at.localeCompare(a.created_at));
+  if(tab==='mine')rows=rows.filter(o=>waiting[S.role].includes(o.status));
+  if(tab==='open')rows=rows.filter(o=>!closed.includes(o.status));
+  if(tab==='closed')rows=rows.filter(o=>closed.includes(o.status));
+  const intro={orderer:'Itt látod az összes ajánlatkérésedet és rendelésedet, és hogy épp hol tartanak.',printer:'Az Omega összes ajánlatkérése és rendelése. A „Rám vár” fülön azok vannak, ahol nektek kell lépnetek.',finance:'Az összes ajánlatkérés és rendelés. A „Rám vár” fülön a jóváhagyásra váró árajánlatok vannak.'}[S.role];
+  const isO=S.role==='orderer';
+  return hero(isO?'Rendeléseim':'Rendelések',intro,isO?'<a class="btn btn-secondary" href="#uj">+ Új ajánlatkérés</a>':'')+`<main class="container">${notice()}
+  <nav class="tabs">${TABS.map(t=>`<a href="#lista-${t[0]}" class="${t[0]===tab?'active':''}">${t[1]}</a>`).join('')}</nav>
+  <div class="card" style="padding:0">${rows.length?`<div class="table-wrap"><table class="list"><thead><tr><th>Rendelés</th>${isO?'':'<th class="hide-sm">Megrendelő</th>'}<th class="hide-sm">Termék</th><th class="hide-sm">Határidő</th><th>Állapot</th><th class="num">Bruttó</th></tr></thead><tbody>${rows.map(o=>`<tr class="clickable"><td><a class="row-link" href="#r-${o.id}">${esc(o.title)}</a><div class="muted small">${num(o)}</div></td>${isO?'':`<td class="hide-sm">${esc(o.orderer_name)}</td>`}<td class="hide-sm">${esc(lab(PRODUCT_TYPES,o.product_type))}<div class="muted small">${o.quantity} db</div></td><td class="hide-sm">${fDate(o.deadline)}</td><td>${badge(o.status,S.role)}</td><td class="num">${o.price_net?huf(vat(o.price_net,o.vat_rate).gross):'<span class="muted">–</span>'}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${tab==='mine'?'Most semmi nem vár rád.':'Nincs itt rendelés.'}</div>`}</div></main>`;
+}
+
+function vForm(o){
+  const d=o||{finishing:[],delivery:'pickup'};
+  const edit=!!o;
+  return hero(edit?'Ajánlatkérés módosítása':'Új ajánlatkérés',edit?`${num(o)} · A módosítás után a nyomda új árat ad.`:'Válaszolj néhány egyszerű kérdésre, és a nyomda árajánlatot küld. Nem kell nyomdai szakértőnek lenned.')+`<main class="container" style="max-width:900px">${notice()}<form data-form="${edit?'update':'create'}" data-id="${edit?o.id:''}" id="orderform">
+  ${step(1,'Mit szeretnél nyomtatni?','Válaszd ki a legközelebbit. Ha bizonytalan vagy, az „Egyéb” is jó, és lent leírhatod.',`<div class="field"><label for="f-title">Rövid megnevezés</label><input id="f-title" name="title" type="text" required maxlength="120" placeholder="pl. Húsvéti istentisztelet szórólap" value="${esc(d.title)}"><div class="hint">Erről ismeritek majd fel a rendelést a listában.</div></div>${choices('product_type',PRODUCT_TYPES,d.product_type)}`)}
+  ${step(2,'Mekkora legyen?','A gyakori méretek mellé odaírtuk, hogy körülbelül mekkorák.',choices('size',SIZES,d.size)+`<div class="field" id="customsize" style="margin-top:14px" ${d.size==='custom'?'':'hidden'}><label for="f-cs">Egyedi méret</label><input id="f-cs" name="custom_size" type="text" maxlength="80" placeholder="pl. 20 × 20 cm" value="${esc(d.custom_size)}"></div>`)}
+  ${step(3,'Hány darab kell?','',`<div class="grid grid-2"><div class="field"><label for="f-q">Példányszám</label><input id="f-q" name="quantity" type="number" min="1" required inputmode="numeric" value="${esc(d.quantity)}"><div class="chips">${[50,100,250,500,1000].map(q=>`<button type="button" class="chip" data-q="${q}">${q} db</button>`).join('')}</div></div><div class="field" id="pagesbox" ${d.product_type==='booklet'?'':'hidden'}><label for="f-p">Hány oldalas a füzet?</label><input id="f-p" name="pages" type="number" min="1" inputmode="numeric" value="${esc(d.pages)}"><div class="hint">A borítóval együtt. Füzetnél ez általában 4-gyel osztható (8, 12, 16…).</div></div></div>`)}
+  ${step(4,'Milyen papírra?','Ha nem tudod, válaszd az utolsót, és a nyomda javasol.',choices('paper',PAPERS,d.paper))}
+  ${step(5,'Színes vagy fekete-fehér?','',choices('colors',COLORS,d.colors))}
+  ${step(6,'Kell-e valami extra?','Nem kötelező. Jelöld be, ami kell, a többit hagyd üresen.',choices('finishing',FINISHING,d.finishing,'checkbox'))}
+  ${step(7,'Mikorra és hogyan kell?','',`<div class="grid grid-2"><div class="field"><label for="f-d">Mikorra kell kész lennie?</label><input id="f-d" name="deadline" type="date" required min="${ymd(new Date())}" value="${esc(d.deadline)}"><div class="hint">Számolj pár nap tartalékkal: a jóváhagyás és a gyártás is időbe telik.</div></div><div class="field"><span class="label">Átvétel</span>${choices('delivery',DELIVERY,d.delivery)}</div></div><div class="field" id="addrbox" ${d.delivery==='delivery'?'':'hidden'}><label for="f-a">Szállítási cím</label><input id="f-a" name="delivery_address" type="text" maxlength="300" placeholder="Irányítószám, város, utca, házszám" value="${esc(d.delivery_address)}"></div>`)}
+  ${step(8,'Van még valami, amit tudnia kell a nyomdának?','Bármi, ami a fentiekből kimaradt: pl. különleges kérés, minta, kérdés.',`<div class="field"><label for="f-desc">Megjegyzés (nem kötelező)</label><textarea id="f-desc" name="description" maxlength="3000">${esc(d.description)}</textarea></div>${edit?'<div class="field"><label for="f-c">Mit módosítottál? (nem kötelező)</label><input id="f-c" name="comment" type="text" maxlength="500" placeholder="pl. 1000 helyett 500 darab"></div>':''}<button class="btn" type="submit">${edit?'Módosított ajánlatkérés elküldése':'Ajánlatkérés elküldése a nyomdának'}</button>`)}
+  </form></main>`;
+}
+
+const kv=rows=>`<dl class="kv">${rows.filter(Boolean).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const priceBox=o=>{if(!o.price_net)return'';const p=vat(o.price_net,o.vat_rate);return`<div class="price-box"><div class="eyebrow">Árajánlat</div><div class="gross">${huf(p.gross)} <span class="small muted" style="font-weight:600">bruttó</span></div><div class="small">Nettó ${huf(p.net)} + ${o.vat_rate}% ÁFA (${huf(p.vat)})</div>${o.production_days?`<div class="small muted">Gyártási idő: ${o.production_days} munkanap</div>`:''}${o.printer_note?`<div class="small" style="margin-top:6px">A nyomda megjegyzése: ${esc(o.printer_note)}</div>`:''}</div>`};
+const act=(title,inner,open=false)=>`<details class="action" ${open?'open':''}><summary>${title}</summary><div class="inner">${inner}</div></details>`;
+const ta=(id,name,label,req,ph='')=>`<div class="field"><label for="${id}">${label}</label><textarea id="${id}" name="${name}" ${req?'required':''} maxlength="2000" style="min-height:70px" placeholder="${esc(ph)}"></textarea></div>`;
+const btn=(a,label,cls='btn',extra='')=>`<button class="${cls}" type="button" data-act="${a}" ${extra}>${label}</button>`;
+
+function actions(o){
+  const r=S.role,st=o.status,F=(name,body)=>`<form data-form="${name}" data-id="${o.id}">${body}</form>`;
+  if(r==='printer'){
+    if(st==='quote_requested'||st==='quoted'){const rev=st==='quoted';return`<div class="card"><div class="eyebrow">${rev?'Az ajánlat a pénzügynél van':'Teendőtök'}</div><h2>${rev?'Árajánlat módosítása':'Árajánlat megadása'}</h2>${rev?priceBox(o):''}${F('quote',`<div class="grid grid-2"><div class="field"><label for="q-net">Nettó ár (Ft)</label><input id="q-net" name="price_net" type="text" inputmode="numeric" required placeholder="pl. 45000" value="${esc(o.price_net)}"><div class="hint">A teljes rendelés nettó ára, nem darabár.</div></div><div class="field"><label for="q-vat">ÁFA-kulcs</label><select id="q-vat" name="vat_rate">${[27,18,5,0].map(v=>`<option value="${v}" ${(o.vat_rate??27)===v?'selected':''}>${v}%</option>`).join('')}</select></div></div><div class="field"><label for="q-days">Gyártási idő munkanapban (nem kötelező)</label><input id="q-days" name="production_days" type="number" min="0" max="365" value="${esc(o.production_days)}"></div><div class="field"><label for="q-note">Megjegyzés (nem kötelező)</label><textarea id="q-note" name="printer_note" maxlength="2000" placeholder="pl. papírjavaslat, mire figyeljen a grafikus">${esc(o.printer_note)}</textarea></div><button class="btn" type="submit">${rev?'Módosított ár elküldése':'Árajánlat elküldése a pénzügynek'}</button>`)}</div>`}
+    if(st==='approved')return`<div class="card"><h2>Jóváhagyva</h2><p class="muted">A pénzügy jóváhagyta az ajánlatot. Most a megrendelőre vár, hogy feltöltse a nyomdai anyagot; erről e-mailt kaptok.</p></div>`;
+    if(st==='artwork_uploaded')return`<div class="card"><div class="eyebrow">Teendőtök</div><h2>Gyártás</h2>${F('complete',`<div class="field"><label for="c-note">Üzenet a megrendelőnek (nem kötelező)</label><input id="c-note" name="note" type="text" maxlength="1000" placeholder="pl. Hétfőtől átvehető 9–17 óra között."></div><button class="btn" type="submit">✓ Elkészült</button>`)}<div style="margin-top:16px">${act('Probléma van a nyomdai anyaggal',F('problem',ta('p-msg','message','Mi a probléma?',true,'pl. Hiányzik a kifutó, vagy túl kicsi a felbontás.')+'<button class="btn btn-secondary" type="submit">Visszaküldés javításra</button>'))}</div></div>`;
+    if(st==='completed')return`<div class="card"><h2>Számlázás</h2>${o.invoiced_at?`<div class="btn-row"><span class="badge green">Számlázva: ${fDate(o.invoiced_at)}</span>${btn('uninvoice','Visszavonás','btn btn-ghost btn-sm')}</div>`:btn('invoice','Számlázottnak jelölöm')}</div>`;
+  }
+  if(r==='finance'){
+    if(st==='quoted')return`<div class="card"><div class="eyebrow">Teendőd</div><h2>Árajánlat jóváhagyása</h2>${priceBox(o)}
+    ${act('✓ Jóváhagyom',F('approve',`<div class="field"><label for="a-b">Melyik budgetből megy? <span class="muted small">(csak te látod)</span></label><select id="a-b" name="budget" required><option value="">Válassz…</option>${S.budgets.map(b=>`<option>${esc(b)}</option>`).join('')}<option value="__new">+ Új budget felvétele…</option></select></div><div class="field" id="newbudget" hidden><label for="a-nb">Új budget neve</label><input id="a-nb" name="new_budget" type="text" maxlength="120" placeholder="pl. Ifjúsági alkalmak 2027"></div><div class="field"><span class="label">Kérünk számlát?</span>${choices('invoice',[['yes','Igen'],['no','Nem']],'yes')}</div><div class="field"><span class="label">Fizetés módja</span>${choices('payment',PAY,'transfer')}</div>${ta('a-np','note_to_printer','Megjegyzés a nyomdának (nem kötelező)',false,'pl. számlázási cím, kapcsolattartó')}${ta('a-in','internal_note','Belső megjegyzés (nem kötelező, csak te látod)',false)}<button class="btn" type="submit">Jóváhagyás és értesítések küldése</button>`),true)}
+    ${act('✎ Módosítást kérek a megrendelőtől',`<p class="small muted">A megrendelő megkapja az üzeneted, módosítja a paramétereket (pl. példányszám, papír), és a nyomda új árat ad.</p>`+F('changes',ta('cr','message','Üzenet a megrendelőnek',true,'pl. Ez az ár túl magas, kérlek, nézd meg 250 darabbal.')+'<button class="btn btn-secondary" type="submit">Módosításkérés küldése</button>'))}
+    ${act('✕ Elutasítom',`<p class="small muted">A rendelés lezárul. A megrendelő megkapja az indoklást, a nyomda pedig egy rövid értesítést.</p>`+F('reject',ta('rj','message','Indoklás a megrendelőnek',true)+'<button class="btn btn-danger" type="submit">Elutasítás</button>'))}</div>`;
+    if(['approved','artwork_uploaded','completed'].includes(st))return`<div class="card"><h2>Pénzügyi teendők</h2>${o.paid_at?`<div class="btn-row"><span class="badge green">Kifizetve: ${fDate(o.paid_at)}</span>${btn('unpay','Visszavonás','btn btn-ghost btn-sm')}</div>`:btn('pay','Kifizetettnek jelölöm')}</div>`;
+  }
+  if(r==='orderer'){
+    const cancel=['quote_requested','quoted','changes_requested'].includes(st)?`<div style="margin-top:12px">${act('Ajánlatkérés visszavonása',F('cancel',`<div class="field"><label for="cn">Indok (nem kötelező)</label><input id="cn" name="reason" type="text" maxlength="500"></div><button class="btn btn-danger" type="submit">Visszavonás</button>`))}</div>`:'';
+    if(st==='quote_requested')return`<div class="card"><h2>Mi történik most?</h2><p>A nyomda megkapta az ajánlatkérésed, és hamarosan megadja az árat. Utána a pénzügy hagyja jóvá. Minden lépésről e-mailt kapsz.</p><a class="btn btn-secondary" href="#mod-${o.id}">Paraméterek módosítása</a>${cancel}</div>`;
+    if(st==='quoted')return`<div class="card"><h2>Mi történik most?</h2><p>Megérkezett a nyomda árajánlata, most a pénzügy nézi át. Ha jóváhagyja, e-mailt kapsz, és feltöltheted a nyomdai anyagot.</p>${cancel}</div>`;
+    if(st==='changes_requested')return`<div class="card"><div class="eyebrow">Teendőd</div><h2>Módosítás szükséges</h2><p>A pénzügy módosítást kért (az üzenetét az előzményekben látod). Módosítsd a paramétereket, és a nyomda új árat ad.</p><a class="btn" href="#mod-${o.id}">Ajánlatkérés módosítása</a>${cancel}</div>`;
+    if(st==='approved'||st==='artwork_uploaded'){const rep=st==='artwork_uploaded';return`<div class="card"><div class="eyebrow">${rep?'A nyomda dolgozik rajta':'Teendőd'}</div><h2>${rep?'Anyag cseréje':'Nyomdai anyag feltöltése'}</h2><p class="small muted">${rep?'Ha mégis más anyagot szeretnél küldeni, itt lecserélheted, amíg a nyomda el nem készül.':'Jóváhagyták az árajánlatot! Töltsd fel a kész, nyomdakész PDF-et, vagy adj meg egy linket.'}</p>${F('artwork',`<div class="field"><label for="aw-f">PDF feltöltése</label><input id="aw-f" name="file" type="file" accept="application/pdf,.pdf"><div class="hint">Legfeljebb 500 MB. A bemutatóban a fájl nem töltődik fel sehová.</div></div><div class="field"><label for="aw-l">Vagy link (pl. Google Drive, WeTransfer)</label><input id="aw-l" name="link" type="url" placeholder="https://…"><div class="hint">Ha Google Drive-ot használsz, állítsd be, hogy „bárki megtekintheti, akinél ott a link”.</div></div>${ta('aw-n','note','Megjegyzés a nyomdának (nem kötelező)',false)}<button class="btn" type="submit">${rep?'Új anyag küldése a nyomdának':'Nyomdai anyag elküldése'}</button>`)}</div>`}
+    if(st==='completed')return`<div class="card"><h2>Elkészült 🎉</h2><p>${o.delivery==='pickup'?'A termék átvehető a nyomdában.':'A nyomda kiszállítja a megadott címre.'}</p></div>`;
+  }
+  return'';
+}
+
+function vDetail(o){
+  if(!o||(S.role==='orderer'&&o.orderer_email!==ME.email))return hero('Nincs ilyen rendelés','Lehet, hogy a rendelés nem a tiéd.')+`<main class="container"><a class="btn" href="#rendelesek">Vissza a rendelésekhez</a></main>`;
+  const r=S.role,fin=r==='finance';
+  const evs=S.events.filter(e=>e.order===o.id&&(fin||e.vis==='all'));
+  const showPrice=o.price_net&&!(o.status==='quoted'&&r!=='orderer');
+  const params=kv([['Termék',esc(lab(PRODUCT_TYPES,o.product_type))],['Méret',o.size==='custom'?'Egyedi: '+esc(o.custom_size):esc(lab(SIZES,o.size))],['Példányszám',o.quantity+' db'],o.pages&&['Oldalszám',o.pages+' oldal'],['Papír',esc(lab(PAPERS,o.paper))],['Nyomtatás',esc(lab(COLORS,o.colors))],['Kiegészítők',o.finishing.length?esc(o.finishing.map(f=>lab(FINISHING,f)).join(', ')):'Nincs'],['Határidő',fDate(o.deadline)],['Átvétel',esc(lab(DELIVERY,o.delivery))+(o.delivery_address?'\n'+esc(o.delivery_address):'')],o.description&&['Megjegyzés',esc(o.description)],['Megrendelő',`${esc(o.orderer_name)}<div class="muted small">${esc(o.orderer_email)}</div>`]]);
+  const art=(o.artwork_file||o.artwork_link)?`<div class="card"><h2>Nyomdai anyag</h2>${kv([o.artwork_file&&['PDF',`<a href="#r-${o.id}">${esc(o.artwork_file)}</a> <span class="muted small">(csak a megrendelő, a nyomda és a pénzügy töltheti le)</span>`],o.artwork_link&&['Link',`<a href="${esc(o.artwork_link)}" rel="noopener noreferrer nofollow" target="_blank">${esc(o.artwork_link)}</a>`],o.artwork_note&&['Megjegyzés',esc(o.artwork_note)],['Feltöltve',fDT(o.artwork_at)]])}</div>`:'';
+  const finInfo=o.approved_at?`<div class="card"><h2>Pénzügyi adatok</h2>${kv([fin&&['Budget',esc(o.budget)],['Számlát kérünk',o.invoice_requested?'Igen':'Nem'],['Fizetés módja',esc(lab(PAY,o.payment_method))],o.note_to_printer&&['Megjegyzés a nyomdának',esc(o.note_to_printer)],fin&&o.internal_note&&['Belső megjegyzés',esc(o.internal_note)],r!=='orderer'&&['Számlázva',o.invoiced_at?fDate(o.invoiced_at):'Még nem'],r!=='orderer'&&['Kifizetve',o.paid_at?fDate(o.paid_at):'Még nem']])}</div>`:'';
+  return hero(o.title,`${num(o)} · beküldve: ${fDT(o.created_at)}`,badge(o.status,r))+`<main class="container"><p><a href="#rendelesek">← Vissza a listához</a></p>${notice()}<div class="detail-layout"><div>${actions(o)}<div class="card"><h2>A kért termék</h2>${params}</div>${art}</div><div>${showPrice?`<div class="card">${priceBox(o)}</div>`:''}${finInfo}<div class="card"><h2>Előzmények</h2><ul class="timeline">${evs.map(e=>`<li class="${e.vis==='finance'?'internal':''}"><div class="when">${fDT(e.at)} · ${esc(e.who)} (${ROLE_LABEL[e.role]})${e.vis==='finance'?' · belső':''}</div><div class="msg">${esc(e.msg)}</div></li>`).join('')}</ul></div></div></div></main>`;
+}
+
+function vSummary(month){
+  const fin=S.role==='finance';
+  const items=S.orders.filter(o=>o.approved_at&&['approved','artwork_uploaded','completed'].includes(o.status)).map(o=>({...o,...vat(o.price_net,o.vat_rate),month:monthKey(o.approved_at)}));
+  const months=[...new Set(items.map(i=>i.month))].sort().reverse();
+  const list=month?items.filter(i=>i.month===month):items;
+  const sum=a=>a.reduce((s,i)=>({c:s.c+1,net:s.net+i.net,vat:s.vat+i.vat,gross:s.gross+i.gross}),{c:0,net:0,vat:0,gross:0});
+  const group=key=>{const m=new Map();items.forEach(i=>{const k=i[key]||'–';m.set(k,[...(m.get(k)||[]),i])});return[...m.entries()].map(([k,v])=>[k,sum(v)])};
+  const tot=sum(list),all=sum(items);
+  const open=list.filter(i=>fin?!i.paid_at:i.status==='completed'&&!i.invoiced_at);
+  const table=(title,rows,first,fmt=k=>k)=>`<div class="card" style="padding:0"><h2 style="padding:20px 22px 0">${title}</h2><div class="table-wrap"><table class="list"><thead><tr><th>${first}</th><th class="num">Tétel</th><th class="num">Nettó</th><th class="num">ÁFA</th><th class="num">Bruttó</th></tr></thead><tbody>${rows.map(([k,s])=>`<tr><td>${esc(fmt(k))}</td><td class="num">${s.c}</td><td class="num">${huf(s.net)}</td><td class="num">${huf(s.vat)}</td><td class="num">${huf(s.gross)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Összesen</td><td class="num">${all.c}</td><td class="num">${huf(all.net)}</td><td class="num">${huf(all.vat)}</td><td class="num">${huf(all.gross)}</td></tr></tfoot></table></div></div>`;
+  return hero('Pénzügyi összesítő',fin?'A jóváhagyott rendelések a jóváhagyás hónapja és budget szerint. Minden összeg forintban.':'A jóváhagyott rendelések a jóváhagyás hónapja szerint. Minden összeg forintban.')+`<main class="container">${notice()}
+  <nav class="tabs"><a href="#osszesito" class="${month?'':'active'}">Teljes év</a>${months.map(m=>`<a href="#osszesito-${m}" class="${m===month?'active':''}">${monthLabel(m)}</a>`).join('')}</nav>
+  <div class="stats"><div class="stat"><div class="k">Tételek</div><div class="v">${tot.c}</div></div><div class="stat"><div class="k">Nettó</div><div class="v">${huf(tot.net)}</div></div><div class="stat"><div class="k">ÁFA</div><div class="v">${huf(tot.vat)}</div></div><div class="stat"><div class="k">Bruttó</div><div class="v">${huf(tot.gross)}</div></div><div class="stat"><div class="k">${fin?'Kifizetésre vár':'Számlázásra vár'}</div><div class="v" style="color:${open.length?'var(--red)':'inherit'}">${open.length} db · ${huf(sum(open).gross)}</div></div></div>
+  ${month?'':`<div class="${fin?'grid grid-2':''}">${table('Havi bontás',group('month').sort((a,b)=>b[0].localeCompare(a[0])),'Hónap',monthLabel)}${fin?table('Budgetek szerint',group('budget').sort((a,b)=>b[1].gross-a[1].gross),'Budget'):''}</div>`}
+  <div class="card" style="padding:0"><h2 style="padding:20px 22px 0">Tételek</h2>${list.length?`<div class="table-wrap"><table class="list"><thead><tr><th>Rendelés</th><th class="hide-sm">Állapot</th>${fin?'<th class="hide-sm">Budget</th>':''}<th class="num">Nettó</th><th class="num hide-sm">ÁFA</th><th class="num">Bruttó</th><th>Számlázva</th><th>Kifizetve</th></tr></thead><tbody>${list.map(i=>`<tr><td><a class="row-link" href="#r-${i.id}">${esc(i.title)}</a><div class="muted small">${num(i)} · ${esc(i.orderer_name)}</div></td><td class="hide-sm">${badge(i.status)}</td>${fin?`<td class="hide-sm">${esc(i.budget)}</td>`:''}<td class="num">${huf(i.net)}</td><td class="num hide-sm">${huf(i.vat)}</td><td class="num">${huf(i.gross)}</td><td class="small">${i.invoiced_at?fDate(i.invoiced_at):'–'}</td><td class="small">${i.paid_at?fDate(i.paid_at):'–'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nincs jóváhagyott tétel ebben az időszakban.</div>'}</div></main>`;
+}
+
+function vBudgets(){
+  return hero('Budgetek','Ezt a listát csak te látod. Amit itt felveszel, az jóváhagyáskor választható lesz.')+`<main class="container" style="max-width:760px">${notice()}<div class="card"><h2>Új budget</h2><form data-form="budget" class="btn-row"><input name="name" type="text" required maxlength="120" placeholder="pl. Ifjúsági alkalmak 2027" style="flex:1;min-width:200px" aria-label="Budget neve"><button class="btn" type="submit">Hozzáadás</button></form></div><div class="card" style="padding:0"><table class="list"><tbody>${[...S.budgets.map(b=>[b,1]),...S.archived.map(b=>[b,0])].map(([b,a],i)=>`<tr><td style="font-weight:600">${esc(b)} ${a?'':'<span class="badge gray">archivált</span>'}</td><td class="num">${btn(a?'archive':'restore',a?'Archiválás':'Visszaállítás','btn btn-ghost btn-sm',`data-b="${esc(b)}"`)}</td></tr>`).join('')}</tbody></table></div><p class="muted small">Az archivált budget nem jelenik meg a jóváhagyásnál, de a korábbi rendeléseknél megmarad.</p></main>`;
+}
+
+function vUsers(){
+  const st={active:['Aktív','green'],pending:['Jóváhagyásra vár','amber'],disabled:['Letiltva','gray']};
+  const rows=S.users.slice().sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1));
+  return hero('Megrendelők','Az omegás e-mail címmel regisztrálók azonnal használhatják a felületet. Más címmel (pl. gmail) csak a jóváhagyásod után kérhetnek ajánlatot.')+`<main class="container" style="max-width:900px">${notice()}<div class="card" style="padding:0"><div class="table-wrap"><table class="list"><thead><tr><th>Név</th><th>Állapot</th><th class="hide-sm">Regisztrált</th><th class="num">Teendő</th></tr></thead><tbody>${rows.map(u=>`<tr><td><strong>${esc(u.name)}</strong><div class="muted small">${esc(u.email)}</div></td><td><span class="badge ${st[u.status][1]}">${st[u.status][0]}</span></td><td class="hide-sm small">${fDate(u.since)}</td><td class="num"><div class="btn-row" style="justify-content:flex-end">${u.status==='pending'?btn('uapprove','Jóváhagyás','btn btn-sm',`data-u="${esc(u.email)}"`)+btn('udisable','Elutasítás','btn btn-ghost btn-sm',`data-u="${esc(u.email)}"`):u.status==='active'?btn('udisable','Letiltás','btn btn-ghost btn-sm',`data-u="${esc(u.email)}"`):btn('uapprove','Visszaengedés','btn btn-ghost btn-sm',`data-u="${esc(u.email)}"`)}</div></td></tr>`).join('')}</tbody></table></div></div><p class="muted small">A letiltott felhasználó azonnal kijelentkezik, és nem tud újra belépni. A korábbi rendelései megmaradnak.</p></main>`;
+}
+
+function vMails(){
+  const r=S.role,mine=S.mails.filter(m=>m.to.some(e=>roleOfEmail(e)===r));
+  S.unread[r]=0;save();
+  const who={orderer:`${ME.name} (${ME.email})`,printer:`Redeemed nyomda (${PRINTER})`,finance:`Pénzügy (${FINANCE})`}[r];
+  return hero('Postafiók (bemutató)',`Ezeket a leveleket kapta volna meg: ${who}. Élesben valódi e-mailként mennek ki a noreply@omegahalozat.hu címről.`)+`<main class="container" style="max-width:860px">${mine.length?mine.map((m,i)=>`<details class="mail" ${i===0?'open':''}><summary><strong>${esc(m.subject)}</strong><span class="muted small">${fDT(m.at)}</span></summary><div class="body">${esc(m.body)}\n\n<span class="muted small">Címzett: ${esc(m.to.join(', '))}</span></div></details>`).join(''):`<div class="card empty">Még nem érkezett levél. Indíts el egy lépést (pl. kérj ajánlatot megrendelőként), és itt megjelenik az értesítő.</div>`}</main>`;
+}
+
+function vLogin(sent){
+  return`<div class="login-wrap" style="min-height:70vh"><div class="login-card"><span class="brand"><span class="brand-mark">OMEGA</span><span class="brand-sub">Nyomda</span></span>${sent?`<h1 style="font-size:22px">Nézd meg a postafiókod!</h1><p>Elküldtük a belépőlinket. Kattints a levélben lévő gombra a belépéshez. A link 30 percig érvényes és egyszer használható.</p><p class="muted small">A bemutatóban nem megy ki levél. <a href="#rendelesek">Tovább a felületre</a></p>`:`<h1 style="font-size:22px">Belépés</h1><p class="muted">Add meg az e-mail címed, és küldünk egy belépőlinket. Jelszóra nincs szükség.</p><form data-form="login"><div class="field"><label for="l-e">E-mail cím</label><input id="l-e" type="email" required autocomplete="email" placeholder="nev@omegahalozat.hu"></div><button class="btn" type="submit">Belépőlink küldése</button></form><p class="muted small" style="margin-top:18px">Először jársz itt? Csak add meg az e-mail címed, és létrehozzuk a fiókodat.</p>`}</div></div>`;
+}
+
+// ---------- vezérlés ----------
+function chrome(){
+  document.getElementById('roles').innerHTML=Object.entries(ROLE_LABEL).map(([k,v])=>`<button type="button" data-role="${k}" class="${S.role===k?'on':''}">${v}${S.unread[k]?`<span class="count">${S.unread[k]}</span>`:''}</button>`).join('');
+  const r=S.role,h=location.hash.slice(1)||'rendelesek';
+  const links=[['rendelesek',r==='orderer'?'Rendeléseim':'Rendelések'],r==='orderer'&&['uj','Új ajánlatkérés'],r!=='orderer'&&['osszesito','Pénzügyi összesítő'],r==='finance'&&['budgetek','Budgetek'],r==='finance'&&['felhasznalok',`Megrendelők${S.users.some(u=>u.status==='pending')?'<span class="count">'+S.users.filter(u=>u.status==='pending').length+'</span>':''}`],['levelek',`Postafiók${S.unread[r]?`<span class="count">${S.unread[r]}</span>`:''}`],['belepes','Belépés képernyő']].filter(Boolean);
+  document.getElementById('nav').innerHTML=links.map(([k,v])=>`<a href="#${k}" class="${h.startsWith(k)?'cur':''}">${v}</a>`).join('');
+  const name={orderer:ME.name,printer:'Redeemed nyomda',finance:'Pénzügy'}[r];
+  document.getElementById('userbox').innerHTML=`<span><strong>${esc(name)}</strong> · ${ROLE_LABEL[r]}</span>`;
+}
+function render(){
+  const h=location.hash.slice(1)||'rendelesek';let html;
+  if(h==='rendelesek')html=vList('open');
+  else if(h.startsWith('lista-'))html=vList(h.slice(6));
+  else if(h==='uj')html=S.role==='orderer'?vForm(null):vList('open');
+  else if(h.startsWith('r-'))html=vDetail(getO(h.slice(2)));
+  else if(h.startsWith('mod-')){const o=getO(h.slice(4));html=S.role==='orderer'&&o&&['changes_requested','quote_requested'].includes(o.status)?vForm(o):vDetail(o)}
+  else if(h.startsWith('osszesito'))html=S.role==='orderer'?vList('open'):vSummary(h.slice(10));
+  else if(h==='budgetek')html=S.role==='finance'?vBudgets():vList('open');
+  else if(h==='levelek')html=vMails();
+  else if(h==='felhasznalok')html=S.role==='finance'?vUsers():vList('open');
+  else if(h==='belepes')html=vLogin(false);
+  else if(h==='belepes-ok')html=vLogin(true);
+  else html=vList('open');
+  document.getElementById('app').innerHTML=html;
+  chrome();
+}
+function go(hash,msg){if(msg)flash=['ok',msg];save();if(location.hash==='#'+hash)render();else location.hash=hash;scrollTo(0,0)}
+function fail(msg){flash=['err',msg];render();scrollTo(0,0)}
+
+const handlers={
+  create(f){const d=readOrder(f);if(typeof d==='string')return fail(d);const o={...d,id:S.nextId++,orderer_name:ME.name,orderer_email:ME.email,status:'quote_requested',created_at:new Date().toISOString(),price_net:null,vat_rate:null,artwork_file:null,artwork_link:null};S.orders.push(o);ev(o,'orderer','Ajánlatkérés elküldve a nyomdának.');mail(PRINTER,`Új ajánlatkérés: ${o.title}`,['Kedves Redeemed csapat!',`${ME.name} az Omegától árajánlatot kér az alábbi nyomdai termékre. Kérjük, a lenti gombra kattintva adjátok meg az árat a felületen.`,summaryLines(o),'[Árajánlat megadása]'],o);go('r-'+o.id,'Elküldtük az ajánlatkérést a nyomdának. Ha megérkezik az ár, és a pénzügy jóváhagyja, e-mailben értesítünk.')},
+  update(f,o){const d=readOrder(f);if(typeof d==='string')return fail(d);Object.assign(o,d,{status:'quote_requested',price_net:null,vat_rate:null,production_days:null});const c=f.comment.value.trim();ev(o,'orderer',c?`Paraméterek módosítva. ${c}`:'Paraméterek módosítva, új árajánlat kérve.');mail(PRINTER,`Módosított ajánlatkérés: ${o.title}`,['Kedves Redeemed csapat!','A megrendelő módosította az ajánlatkérés paramétereit. Kérjük, adjatok meg új árat.',c&&`A megrendelő megjegyzése: ${c}`,summaryLines(o),'[Új árajánlat megadása]'],o);go('r-'+o.id,'Elküldtük a módosított ajánlatkérést a nyomdának.')},
+  cancel(f,o){const r=f.reason.value.trim();const to=[PRINTER,...(o.status==='quoted'?[FINANCE]:[])];o.status='cancelled';ev(o,'orderer',r?`Visszavonva. Indok: ${r}`:'A megrendelő visszavonta az ajánlatkérést.');mail(to,`Visszavont ajánlatkérés: ${o.title}`,[`${o.orderer_name} visszavonta ezt az ajánlatkérést, további teendő nincs vele.`,r&&`Indok: ${r}`],o);go('r-'+o.id,'Az ajánlatkérést visszavontad.')},
+  artwork(f,o){const file=f.file.files[0],link=f.link.value.trim();if(!file&&!link)return fail('Tölts fel egy PDF-et, vagy adj meg egy linket.');if(file&&!/\.pdf$/i.test(file.name))return fail('Csak PDF fájlt lehet feltölteni. Más formátumot linkként adj meg.');if(link&&!/^https?:\/\//i.test(link))return fail('A link nem tűnik érvényesnek. Másold be a teljes címet (https://…).');const rep=o.status==='artwork_uploaded';Object.assign(o,{artwork_file:file?file.name:null,artwork_link:link||null,artwork_note:f.note.value.trim()||null,artwork_at:new Date().toISOString(),status:'artwork_uploaded'});ev(o,'orderer',rep?'Nyomdai anyag lecserélve.':'Nyomdai anyag feltöltve.');mail(PRINTER,`${rep?'Frissített':'Megérkezett a'} nyomdai anyag: ${o.title}`,['Kedves Redeemed csapat!',rep?'A megrendelő lecserélte a nyomdai anyagot. Kérjük, az új változattal dolgozzatok.':'Megérkezett a nyomdai anyag, a rendelés gyártásba mehet. Ha elkészült, kérjük, jelezzétek a felületen.',o.artwork_file&&`Feltöltött fájl: ${o.artwork_file}`,o.artwork_link&&`Link: ${o.artwork_link}`,'[Anyag megnyitása]'],o);go('r-'+o.id,'Megkapta a nyomda a nyomdai anyagot. Ha elkészült, értesítünk.')},
+  quote(f,o){const n=Math.round(Number(f.price_net.value.replace(/[\s.]/g,'').replace(',','.')));if(!(n>0))return fail('Add meg a nettó árat forintban.');const rev=o.status==='quoted';Object.assign(o,{price_net:n,vat_rate:Number(f.vat_rate.value),production_days:f.production_days.value?Number(f.production_days.value):null,printer_note:f.printer_note.value.trim()||null,status:'quoted'});const p=vat(n,o.vat_rate);ev(o,'printer',`${rev?'Árajánlat módosítva':'Árajánlat'}: nettó ${huf(p.net)} + ${o.vat_rate}% ÁFA = bruttó ${huf(p.gross)}.${o.printer_note?' Megjegyzés: '+o.printer_note:''}`);mail(FINANCE,`${rev?'Módosított árajánlat':'Új árajánlat'} jóváhagyásra: ${o.title}`,[`A Redeemed nyomda ${rev?'módosította az árajánlatát':'árajánlatot adott'} ${o.orderer_name} kérésére. Kérjük, hagyd jóvá, vagy kérj módosítást.`,priceLines(o),o.printer_note&&`A nyomda megjegyzése: ${o.printer_note}`,'[Jóváhagyás vagy elutasítás]'],o);go('r-'+o.id,'Elküldtük az árajánlatot a pénzügynek jóváhagyásra.')},
+  problem(f,o){const m=f.message.value.trim();o.status='approved';ev(o,'printer',`Probléma a nyomdai anyaggal: ${m}`);mail(o.orderer_email,`Javítás kell a nyomdai anyagon: ${o.title}`,[`Kedves ${o.orderer_name}!`,'A nyomda jelezte, hogy a feltöltött nyomdai anyaggal probléma van. Kérjük, javítsd, és töltsd fel újra.',`A nyomda üzenete: ${m}`,'[Új anyag feltöltése]'],o);go('r-'+o.id,'Jeleztük a megrendelőnek, hogy javítás kell.')},
+  complete(f,o){const n=f.note.value.trim();o.status='completed';o.completed_at=new Date().toISOString();ev(o,'printer',n?`Elkészült. ${n}`:'A nyomda jelezte, hogy a termék elkészült.');mail(o.orderer_email,`Elkészült: ${o.title}`,[`Kedves ${o.orderer_name}!`,`Jó hír: elkészült a rendelésed. ${o.delivery==='pickup'?'A terméket átveheted a nyomdában.':'A nyomda hamarosan kiszállítja a megadott címre.'}`,n&&`A nyomda üzenete: ${n}`],o);mail(FINANCE,`Elkészült rendelés: ${o.title}`,['A nyomda elkészítette az alábbi rendelést. A számla és a kifizetés a hó végi összesítőben is megjelenik.',priceLines(o)],o);go('r-'+o.id,'Elkészültnek jelölve, a megrendelőt és a pénzügyet értesítettük.')},
+  approve(f,o){let b=f.budget.value;if(b==='__new'){b=f.new_budget.value.trim();if(!b)return fail('Add meg az új budget nevét.');if(!S.budgets.includes(b))S.budgets.push(b)}if(!b)return fail('Válaszd ki, melyik budgetből megy a rendelés.');Object.assign(o,{status:'approved',budget:b,invoice_requested:f.invoice.value==='yes',payment_method:f.payment.value,note_to_printer:f.note_to_printer.value.trim()||null,internal_note:f.internal_note.value.trim()||null,approved_at:new Date().toISOString()});ev(o,'finance','A pénzügy jóváhagyta az árajánlatot.');ev(o,'finance',`Budget: ${b}${o.internal_note?'. Belső megjegyzés: '+o.internal_note:''}`,'finance');mail(PRINTER,`Jóváhagyott rendelés: ${o.title}`,['Kedves Redeemed csapat!','Az Omega pénzügye jóváhagyta az árajánlatotokat. A megrendelő hamarosan feltölti a nyomdai anyagot, erről külön értesítést kaptok.',priceLines(o),`Számlát kérünk: ${o.invoice_requested?'Igen':'Nem'}\nFizetés módja: ${lab(PAY,o.payment_method)}`,o.note_to_printer&&`Megjegyzés a nyomdának: ${o.note_to_printer}`],o);mail(o.orderer_email,`Jóváhagyva, töltsd fel a nyomdai anyagot: ${o.title}`,[`Kedves ${o.orderer_name}!`,'A pénzügy jóváhagyta az árajánlatot. Kérjük, töltsd fel a nyomdai anyagot (PDF), vagy adj meg egy linket (pl. Google Drive), hogy a nyomda elkezdhesse a munkát.',priceLines(o),'[Nyomdai anyag feltöltése]'],o);go('r-'+o.id,'Jóváhagyva. A nyomdát és a megrendelőt értesítettük.')},
+  changes(f,o){const m=f.message.value.trim();o.status='changes_requested';ev(o,'finance',`Módosítás kérve: ${m}`);mail(o.orderer_email,`Módosítás szükséges: ${o.title}`,[`Kedves ${o.orderer_name}!`,'A pénzügy átnézte a nyomda árajánlatát, és módosítást kér az ajánlatkérésen (pl. kevesebb példány, más papír). Kérjük, módosítsd a paramétereket, és a nyomda új árat ad.',`A pénzügy üzenete: ${m}`,priceLines(o),'[Ajánlatkérés módosítása]'],o);go('r-'+o.id,'A módosításkérést elküldtük a megrendelőnek.')},
+  reject(f,o){const m=f.message.value.trim();o.status='rejected';ev(o,'finance',`Elutasítva: ${m}`);mail(o.orderer_email,`Az árajánlatot nem fogadtuk el: ${o.title}`,[`Kedves ${o.orderer_name}!`,'A pénzügy nem fogadta el a nyomda árajánlatát, ezért ez a rendelés lezárult.',`Indoklás: ${m}`],o);mail(PRINTER,`Nem elfogadott árajánlat: ${o.title}`,['Kedves Redeemed csapat!','Köszönjük az árajánlatot, ezt a rendelést most nem tudjuk elfogadni, további teendő nincs vele.'],o);go('r-'+o.id,'Elutasítva. A megrendelőt és a nyomdát értesítettük.')},
+  budget(f){const n=f.name.value.trim().replace(/\s+/g,' ');if(!n)return;S.archived=S.archived.filter(b=>b!==n);if(!S.budgets.includes(n))S.budgets.push(n);go('budgetek','Budget hozzáadva.')},
+  login(){go('belepes-ok')},
+};
+function readOrder(f){
+  const v=n=>(f.elements[n]?.value??'').trim();
+  const d={title:v('title'),product_type:v('product_type'),size:v('size'),custom_size:v('custom_size')||null,quantity:Number(v('quantity')),pages:v('pages')?Number(v('pages')):null,paper:v('paper'),colors:v('colors'),finishing:[...f.querySelectorAll('input[name=finishing]:checked')].map(i=>i.value),deadline:v('deadline'),delivery:v('delivery'),delivery_address:v('delivery_address')||null,description:v('description')||null};
+  if(d.title.length<2)return'Adj egy rövid megnevezést (pl. „Húsvéti szórólap”).';
+  if(!d.product_type)return'Válaszd ki, milyen terméket szeretnél.';
+  if(!d.size)return'Válassz méretet.';
+  if(d.size==='custom'&&!d.custom_size)return'Add meg az egyedi méretet.';
+  if(!(d.quantity>0))return'Add meg a példányszámot.';
+  if(!d.paper)return'Válassz papírt.';if(!d.colors)return'Válaszd ki a nyomtatás színét.';
+  if(!d.deadline)return'Add meg a határidőt.';if(d.deadline<ymd(new Date()))return'A határidő nem lehet a múltban.';
+  if(d.delivery==='delivery'&&!d.delivery_address)return'Add meg a szállítási címet.';
+  if(d.size!=='custom')d.custom_size=null;if(d.product_type!=='booklet')d.pages=null;if(d.delivery!=='delivery')d.delivery_address=null;
+  return d;
+}
+const summaryLines=o=>[`Megnevezés: ${o.title}`,`Termék: ${lab(PRODUCT_TYPES,o.product_type)}`,`Méret: ${o.size==='custom'?'Egyedi: '+o.custom_size:lab(SIZES,o.size)}`,`Példányszám: ${o.quantity} db`,o.pages&&`Oldalszám: ${o.pages}`,`Papír: ${lab(PAPERS,o.paper)}`,`Nyomtatás: ${lab(COLORS,o.colors)}`,o.finishing.length&&`Kiegészítők: ${o.finishing.map(x=>lab(FINISHING,x)).join(', ')}`,`Határidő: ${fDate(o.deadline)}`,`Átvétel: ${lab(DELIVERY,o.delivery)}${o.delivery_address?', '+o.delivery_address:''}`,o.description&&`Megjegyzés: ${o.description}`,`Megrendelő: ${o.orderer_name} (${o.orderer_email})`].filter(Boolean).join('\n');
+
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();const fn=handlers[f.dataset.form];const o=f.dataset.id?getO(f.dataset.id):null;fn(f,o)});
+document.addEventListener('click',e=>{
+  const rb=e.target.closest('[data-role]');if(rb){S.role=rb.dataset.role;save();const h=location.hash.slice(1);if(/^(uj|mod-|osszesito|budgetek|felhasznalok)/.test(h)&&!(h.startsWith('osszesito')&&S.role!=='orderer')&&!((h==='budgetek'||h==='felhasznalok')&&S.role==='finance'))location.hash='rendelesek';else render();return}
+  const q=e.target.closest('[data-q]');if(q){document.getElementById('f-q').value=q.dataset.q;return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const id=Number((location.hash.match(/r-(\d+)/)||[])[1]),o=getO(id),now=new Date().toISOString();
+  const A={invoice:()=>{o.invoiced_at=now;ev(o,'printer','A nyomda kiállította a számlát.');go('r-'+id,'Számlázottnak jelölve.')},uninvoice:()=>{o.invoiced_at=null;ev(o,'printer','Számlázás visszavonva.');go('r-'+id,'Számlázás jelölése visszavonva.')},pay:()=>{o.paid_at=now;ev(o,'finance','Kifizetve.','finance');go('r-'+id,'Kifizetettnek jelölve.')},unpay:()=>{o.paid_at=null;ev(o,'finance','Kifizetés visszavonva.','finance');go('r-'+id,'Kifizetés jelölése visszavonva.')},archive:()=>{S.budgets=S.budgets.filter(b=>b!==a.dataset.b);S.archived.push(a.dataset.b);go('budgetek')},uapprove:()=>{const u=S.users.find(x=>x.email===a.dataset.u);u.status='active';mail(u.email,'Jóváhagytuk a fiókodat',[`Kedves ${u.name}!`,'A pénzügy jóváhagyta a fiókodat, mostantól kérhetsz ajánlatot a nyomdától.','[Belépés]']);go('felhasznalok',`${u.name} fiókja jóváhagyva, e-mailben értesítettük.`)},udisable:()=>{const u=S.users.find(x=>x.email===a.dataset.u);u.status='disabled';go('felhasznalok',`${u.name} fiókja letiltva.`)},restore:()=>{S.archived=S.archived.filter(b=>b!==a.dataset.b);S.budgets.push(a.dataset.b);go('budgetek')}};
+  A[a.dataset.act]?.();
+});
+document.addEventListener('change',e=>{
+  const t=e.target,f=t.form;if(!f)return;
+  if(t.name==='size')f.querySelector('#customsize').hidden=t.value!=='custom';
+  if(t.name==='delivery')f.querySelector('#addrbox').hidden=t.value!=='delivery';
+  if(t.name==='budget')f.querySelector('#newbudget').hidden=t.value!=='__new';
+  if(t.name==='product_type'){f.querySelector('#pagesbox').hidden=t.value!=='booklet';const p=PRESETS[t.value]||{};['size','paper','colors'].forEach(k=>{if(p[k]&&!f.querySelector(`input[name=${k}]:checked`)){const r=f.querySelector(`input[name=${k}][value="${p[k]}"]`);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}})}
+});
+document.getElementById('reset').addEventListener('click',()=>{S=seed();save();location.hash='rendelesek';render()});
+addEventListener('hashchange',render);
+render();
+}
+</script>
+
+</body>
+</html>
